@@ -1,0 +1,422 @@
+/* App.css */
+
+body, html {
+  margin: 0;
+  padding: 0;
+  min-height: 100vh;
+  width: 100%;
+  background-color: #121212;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+.app {
+  display: flex;
+  flex-direction: column;
+   min-height: 100vh;
+  width: 100%;
+  box-sizing: border-box;
+  padding: 20px;
+}
+
+
+/* Section wraps the robot and bubble */
+.robot-section {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  margin-top: 20px;
+  transition: justify-content 0.6s ease;
+}
+
+/* Robot and bubble container */
+.robot-image-container {
+  display: flex;
+  align-items: flex-start;
+  gap: 20px;
+  flex-wrap: nowrap;
+  max-width: 90%;
+}
+
+
+/* Thought bubble */
+.thought-bubble {
+  background: linear-gradient(135deg, #c092c6, #e8d6ff);
+  color: #3d3d3d;
+  font-weight: 500;
+  font-size: 15px;
+  margin-top: 50px;
+  padding: 16px 24px;
+  border: 3px solid rgba(130, 74, 130, 0.5);
+  border-radius: 18px;
+  box-shadow: 0 6px 18px rgba(128, 94, 255, 0.2);
+  white-space: pre-wrap;
+  display: inline-block;
+  max-width: none;
+  width: fit-content;
+  min-width: 320px;
+  max-width: 90vw;
+  line-height: 1.6;
+  overflow-x: auto;
+  overflow-y: hidden;
+  animation: slideFadeIn 0.7s ease forwards;
+  transition: all 0.3s ease-in-out;
+}
+@keyframes slideFadeIn {
+  0% {
+    opacity: 0;
+    transform: translateX(40px) scale(0.95);
+  }
+  100% {
+    opacity: 1;
+    transform: translateX(0) scale(1);
+  }
+}
+
+
+/* Robot image styles */
+.robot-image {
+  width: 150px;
+  height: auto;
+  z-index: 1;
+  transition: transform 0.6s ease;
+}
+
+/* Animations for robot states */
+.robot-image.hi {
+  animation: fadeIn 0.8s ease;
+}
+.robot-image.thinking {
+  animation: pulse 1s infinite;
+}
+.robot-image.nod {
+  animation: nodding 1.2s ease-in-out;
+}
+
+/* When centered (default) */
+.robot-section.centered {
+  justify-content: center;
+}
+
+/* When results are shown, slide to right */
+.robot-section.slid-right {
+  justify-content: flex-end;
+  padding-right: 40px;
+}
+
+/* Animations */
+@keyframes bubbleFade {
+  from { opacity: 0; transform: translateY(-10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: scale(0.95); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+@keyframes pulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.08); }
+}
+
+@keyframes nodding {
+  0%, 100% { transform: rotate(0deg); }
+  30% { transform: rotate(8deg); }
+  60% { transform: rotate(-6deg); }
+}
+
+.input-wrapper {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+  max-width: 1000px; /* allow horizontal growth */
+  margin: 0 auto;
+  padding: 10px;
+}
+
+.input-container {
+  position: relative;
+  width: 100%;
+}
+
+.news-input {
+  width: 90%;
+  height: 80px;
+  padding: 16px 50px 16px 20px; /* right padding for mic space */
+  font-size: 16px;
+  border-radius: 20px;
+  border: 3px solid rgba(130, 74, 130, 0.5);
+  background: rgba(255, 255, 255, 0.07);
+  color: #fff;
+  font-weight: 500;
+  backdrop-filter: blur(10px);
+  box-shadow: 0 6px 25px rgba(130, 74, 130, 0.3);
+  resize: none;
+  transition: all 0.4s ease;
+  outline: none;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  margin-bottom: 20px;
+}
+
+.news-input::placeholder {
+  color: #d0b8d6;
+  font-style: italic;
+  transition: transform 0.3s ease;
+}
+
+.news-input:focus::placeholder {
+  transform: translateY(-10px);
+  font-size: 13px;
+  color: #a56aba;
+}
+
+.news-input:focus {
+  border-color: #d58cff;
+  background: rgba(255, 255, 255, 0.12);
+  box-shadow: 0 8px 35px rgba(213, 140, 255, 0.35);
+}
+
+.mic-button {
+  position: absolute;
+  top: 40%;
+  right: 45px;
+  transform: translateY(-50%);
+  background: none;
+  border: none;
+  font-size: 24px;
+  color: #ffffff;
+  cursor: pointer;
+  transition: transform 0.3s ease;
+}
+
+.mic-button:hover {
+  transform: translateY(-50%) scale(1.1);
+  color: #b77ea7;
+}
+.upload-button {
+  position: absolute;
+  transform: translateY(-50%);
+  background: none;
+  border: none;
+  font-size: 22px;
+  cursor: pointer;
+  color: #ffffff;
+  right: 95px;
+  top: 50px;
+}
+
+.preview-container {
+  margin-top: 10px;
+}
+
+.media-preview {
+  max-width: 200px;
+  border-radius: 10px;
+  box-shadow: 0 4px 10px rgba(100, 100, 100, 0.3);
+}
+.check-button {
+  margin-top: 10px;
+  padding: 12px 24px;
+  font-size: 16px;
+  font-weight: 600;
+  color: #fff;
+  background: linear-gradient(135deg, #ae84bd, #8669ac);
+  border: none;
+  border-radius: 12px;
+  cursor: pointer;
+  box-shadow: 0 4px 20px rgba(130, 74, 130, 0.3);
+  transition: all 0.3s ease;
+}
+
+.check-button:hover {
+  background: linear-gradient(135deg, #c07fff, #6a4bbd);
+  transform: translateY(-2px);
+  box-shadow: 0 6px 25px rgba(197, 152, 252, 0.5);
+}
+
+
+/* Container for both graphs side by side */
+.graphs-container {
+  display: flex;
+  flex-direction: row;
+  justify-content: center;
+  gap: 30px;
+  margin: 40px auto;
+  flex-wrap: wrap;
+  width: 100%;
+}
+
+/* Individual graph block */
+.graph-section {
+  flex: 1 1 45%;
+  background-color: #1f1f1f;
+  padding: 20px;
+  border-radius: 16px;
+  border: 2px solid #7e5878;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+  min-width: 300px;
+  max-width: 500px;
+}
+
+/* Title for each graph */
+.graph-title {
+  font-size: 20px;
+  color: #fbfbfb;
+  text-align: center;
+  margin-bottom: 15px;
+  font-weight:bolder;
+  letter-spacing: 1px;
+}
+
+/* Optional: Better styling for tooltip text */
+.recharts-tooltip-wrapper {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  font-size: 14px;
+  background-color: #333;
+  color: #fff;
+}
+
+
+
+.login-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-top: 100px;
+  font-size: 200%;
+  color: #fffefe;
+}
+
+.login-container input {
+  margin: 10px;
+  padding: 10px;
+  width: 250px;
+  border-radius: 15px;
+  border: 3px solid #7d5c74;
+}
+
+.login-container button{
+  font-weight: 600;
+  padding: 12px 24px;
+  background: linear-gradient(135deg, #ae84bd, #8669ac);
+  color: #fff;
+  border: none;
+  border-radius: 12px;
+  cursor: pointer;
+ box-shadow: 0 4px 20px rgba(130, 74, 130, 0.3);
+  transition: all 0.3s ease;
+  margin-left: 20px;
+  font-size: 16px;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+.login-container button:hover {
+  background: linear-gradient(135deg, #c07fff, #6a4bbd);
+  transform: translateY(-2px);
+  box-shadow: 0 6px 25px rgba(197, 152, 252, 0.5);
+}
+a {
+  color: white;
+  text-decoration: none;
+}
+
+a:hover {
+  color: rgb(92, 40, 92);
+}
+
+.footer {
+  background: linear-gradient(145deg, rgba(30, 30, 60, 0.8), rgba(60, 30, 60, 0.5));
+  color: #fff;
+  padding: 40px 20px;
+  font-family: 'Segoe UI', sans-serif;
+  border-radius: 20px;
+}
+
+.footer-content {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 30px;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.footer-section {
+  flex: 1 1 250px;
+}
+
+.footer-section h4 {
+  font-size: 18px;
+  margin-bottom: 12px;
+  color: #fcfcfd;
+  font-size:150%;
+  font-weight: bolder;
+}
+
+.news-sources a,
+.social-icons a {
+  display: block;
+  font-weight:bold;
+  margin-bottom: 6px;
+  color: #ddd;
+  text-decoration: none;
+  transition: color 0.3s ease;
+}
+
+.news-sources a:hover,
+.social-icons a:hover {
+  color: #a970ff;
+   font-weight: 20px;
+}
+
+.footer-section p {
+  margin: 4px 0;
+  font-size: 20px;
+  font-weight: 20px;
+}
+.social-icons a {
+  font-size: 25px;
+  margin-right: 10px;
+}
+.footer-guidance {
+  background: rgba(255, 255, 255, 0.05);
+  padding: 1.5rem 2rem;
+  margin-bottom: 2rem;
+  border-left: 6px solid #a970ff;
+  border-radius: 12px;
+  color: #e0e0e0;
+  font-size: 15.5px;
+  font-weight: 500;
+  line-height: 1.8;
+  text-align: justify;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+.strong{
+  font-size: 30px;
+}
+.footer-guidance:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 10px 30px rgba(169, 112, 255, 0.3);
+}
+.footer-guidance strong {
+  color: #ffffff;
+  font-size: 16.5px;
+  font-weight: 700;
+  display: inline-block;
+  margin-bottom: 0.4rem;
+}
+
+.footer-bottom {
+  text-align: center;
+  margin-top: 30px;
+  border-top: 1px solid #333;
+  padding-top: 15px;
+  font-size: 14px;
+  color: #fffefe;
+}
+
+
+
